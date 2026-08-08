@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<DEFECTS>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>rang.hpp</FILENAME>
+      <LINE>172</LINE>
+      <COLUMN>19</COLUMN>
+    </SFA>
+    <DEFECTCODE>6387</DEFECTCODE>
+    <DESCRIPTION>"Temp_value_#1" может быть равен "0":  это не соответствует спецификации функции "GetProcAddress". </DESCRIPTION>
+    <FUNCTION>rang::rang_implementation::isMsysPty</FUNCTION>
+    <DECORATED>?isMsysPty@rang_implementation@rang@@YA_NH@Z</DECORATED>
+    <FUNCLINE>169</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>declaration</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>"&lt;символ&gt;" получает возвращаемое значение из "GetModuleHandleW" (объявлено в c:\program files (x86)\windows kits\10\include\10.0.26100.0\um\libloaderapi.h:245)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>declaration</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>"&lt;символ&gt;" получает возвращаемое значение из "GetModuleHandleW" (объявлено в c:\program files (x86)\windows kits\10\include\10.0.26100.0\um\libloaderapi.h:245)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>3</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>"Temp_value_#1" не должно равняться NULL, поскольку это не соответствует SAL-аннотации для "GetProcAddress"</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>ConsoleApplication7.cpp</FILENAME>
+      <LINE>129</LINE>
+      <COLUMN>6</COLUMN>
+    </SFA>
+    <DEFECTCODE>26495</DEFECTCODE>
+    <DESCRIPTION>Переменная "cell::bomb_" не инициализирована. Всегда инициализируйте переменную-член (type.6).</DESCRIPTION>
+    <FUNCTION>cell::{ctor}</FUNCTION>
+    <DECORATED>??0cell@@QAE@PAVgmMsg@@HHAAV?$map@U?$pair@HH@std@@PAVcell@@U?$less@U?$pair@HH@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@std@@PAVcell@@@std@@@2@@std@@@Z</DECORATED>
+    <FUNCLINE>129</FUNCLINE>
+    <ADDITIONALINFO>
+      <targetSymbol>cell::bomb_</targetSymbol>
+    </ADDITIONALINFO>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>ConsoleApplication7.cpp</FILENAME>
+      <LINE>129</LINE>
+      <COLUMN>6</COLUMN>
+    </SFA>
+    <DEFECTCODE>26495</DEFECTCODE>
+    <DESCRIPTION>Переменная "cell::is_opened_" не инициализирована. Всегда инициализируйте переменную-член (type.6).</DESCRIPTION>
+    <FUNCTION>cell::{ctor}</FUNCTION>
+    <DECORATED>??0cell@@QAE@PAVgmMsg@@HHAAV?$map@U?$pair@HH@std@@PAVcell@@U?$less@U?$pair@HH@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@std@@PAVcell@@@std@@@2@@std@@@Z</DECORATED>
+    <FUNCLINE>129</FUNCLINE>
+    <ADDITIONALINFO>
+      <targetSymbol>cell::is_opened_</targetSymbol>
+    </ADDITIONALINFO>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>ConsoleApplication7.cpp</FILENAME>
+      <LINE>129</LINE>
+      <COLUMN>6</COLUMN>
+    </SFA>
+    <DEFECTCODE>26495</DEFECTCODE>
+    <DESCRIPTION>Переменная "cell::flag" не инициализирована. Всегда инициализируйте переменную-член (type.6).</DESCRIPTION>
+    <FUNCTION>cell::{ctor}</FUNCTION>
+    <DECORATED>??0cell@@QAE@PAVgmMsg@@HHAAV?$map@U?$pair@HH@std@@PAVcell@@U?$less@U?$pair@HH@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@std@@PAVcell@@@std@@@2@@std@@@Z</DECORATED>
+    <FUNCLINE>129</FUNCLINE>
+    <ADDITIONALINFO>
+      <targetSymbol>cell::flag</targetSymbol>
+    </ADDITIONALINFO>
+    <PATH></PATH>
+  </DEFECT>
+  <DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>ConsoleApplication7.cpp</FILENAME>
+      <LINE>129</LINE>
+      <COLUMN>6</COLUMN>
+    </SFA>
+    <DEFECTCODE>26495</DEFECTCODE>
+    <DESCRIPTION>Переменная "cell::bombs_" не инициализирована. Всегда инициализируйте переменную-член (type.6).</DESCRIPTION>
+    <FUNCTION>cell::{ctor}</FUNCTION>
+    <DECORATED>??0cell@@QAE@PAVgmMsg@@HHAAV?$map@U?$pair@HH@std@@PAVcell@@U?$less@U?$pair@HH@std@@@2@V?$allocator@U?$pair@$$CBU?$pair@HH@std@@PAVcell@@@std@@@2@@std@@@Z</DECORATED>
+    <FUNCLINE>129</FUNCLINE>
+    <ADDITIONALINFO>
+      <targetSymbol>cell::bombs_</targetSymbol>
+    </ADDITIONALINFO>
+    <PATH></PATH>
+  </DEFECT>
+</DEFECTS>

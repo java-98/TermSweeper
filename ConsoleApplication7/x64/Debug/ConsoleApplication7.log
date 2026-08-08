@@ -1,0 +1,9 @@
+﻿C:\Program Files (x86)\Microsoft Visual Studio\2019\Community\MSBuild\Microsoft\VC\v160\Microsoft.CppBuild.targets(513,5): warning MSB8028: промежуточный каталог (x64\Debug\) содержит файлы, которые используются совместно с другим проектом (ConsoleApplication7.vcxproj).  Это может привести к ошибкам очистки и перестроения.
+  source.cpp
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(397,29): warning C4804: >=: небезопасное использование типа "bool" в операции
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(550,29): warning C4804: >=: небезопасное использование типа "bool" в операции
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(744,40): warning C4101: e: неиспользованная локальная переменная
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(748,42): warning C4101: ex: неиспользованная локальная переменная
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(993,38): warning C4101: ex: неиспользованная локальная переменная
+C:\Users\Lev\source\repos\Terminal Minesweeper\ConsoleApplication7\source.cpp(826): warning C4715: CheckMsg: значение возвращается не при всех путях выполнения
+  ConsoleApplication7.vcxproj -> C:\Users\Lev\source\repos\Terminal Minesweeper\x64\Debug\Terminal_Minesweeper.exe

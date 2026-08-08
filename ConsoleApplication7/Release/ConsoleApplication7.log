@@ -1,0 +1,13 @@
+﻿  source.cpp
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(397,29): warning C4804: >=: небезопасное использование типа "bool" в операции
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(550,29): warning C4804: >=: небезопасное использование типа "bool" в операции
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(744,40): warning C4101: e: неиспользованная локальная переменная
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(748,42): warning C4101: ex: неиспользованная локальная переменная
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(993,38): warning C4101: ex: неиспользованная локальная переменная
+  Создание кода
+C:\Users\Lev\Documents\GitHub\terminal-minesweeper\ConsoleApplication7\source.cpp(826): warning C4715: CheckMsg: значение возвращается не при всех путях выполнения
+  523 of 533 functions (98.1%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    1 functions had inline decision re-evaluated but remain unchanged
+  Создание кода завершено
+  ConsoleApplication7.vcxproj -> C:\Users\Lev\Documents\GitHub\terminal-minesweeper\Release\Terminal_Minesweeper.exe

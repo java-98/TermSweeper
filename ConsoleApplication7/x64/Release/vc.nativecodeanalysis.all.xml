@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?><DEFECTS><DEFECT>
+    <SFA>
+      <FILEPATH>C:\Users\Lev Aleksandrov\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+      <FILENAME>rang.hpp</FILENAME>
+      <LINE>172</LINE>
+      <COLUMN>19</COLUMN>
+    </SFA>
+    <DEFECTCODE>6387</DEFECTCODE>
+    <DESCRIPTION>'Temp_value_#1' could be '0':  this does not adhere to the specification for the function 'GetProcAddress'. </DESCRIPTION>
+    <FUNCTION>rang::rang_implementation::isMsysPty</FUNCTION>
+    <DECORATED>?isMsysPty@rang_implementation@rang@@YA_NH@Z</DECORATED>
+    <FUNCLINE>169</FUNCLINE>
+    <PROBABILITY>1</PROBABILITY>
+    <RANK>4</RANK>
+    <CATEGORY>
+      <RULECATEGORY>mspft</RULECATEGORY>
+    </CATEGORY>
+    <PATH>
+      <SFA>
+        <FILEPATH>C:\Users\Lev Aleksandrov\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>1</ID>
+          <KIND>declaration</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>'&lt;symbol&gt;' receives the Return value from 'GetModuleHandleW' (declared at c:\program files (x86)\windows kits\10\include\10.0.19041.0\um\libloaderapi.h:269)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Lev Aleksandrov\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>2</ID>
+          <KIND>declaration</KIND>
+          <IMPORTANCE>Full</IMPORTANCE>
+          <MESSAGE>'&lt;symbol&gt;' receives the Return value from 'GetModuleHandleW' (declared at c:\program files (x86)\windows kits\10\include\10.0.19041.0\um\libloaderapi.h:269)</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+      <SFA>
+        <FILEPATH>C:\Users\Lev Aleksandrov\source\repos\ConsoleApplication7\ConsoleApplication7\</FILEPATH>
+        <FILENAME>rang.hpp</FILENAME>
+        <LINE>172</LINE>
+        <COLUMN>19</COLUMN>
+        <KEYEVENT>
+          <ID>3</ID>
+          <KIND>usage</KIND>
+          <IMPORTANCE>Essential</IMPORTANCE>
+          <MESSAGE>'Temp_value_#1' should not be NULL, because this is not consistent with the SAL annotation on 'GetProcAddress'</MESSAGE>
+        </KEYEVENT>
+      </SFA>
+    </PATH>
+  </DEFECT></DEFECTS>
