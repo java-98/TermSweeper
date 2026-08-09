@@ -1,4 +1,4 @@
-﻿#include <utility>
+﻿
 #include <iostream>
 #include <map>
 #include <vector>
@@ -9,6 +9,7 @@
 #include <cstdio>
 #include <cstdlib>
 #include <random>
+#include <bitset>
 #include "rang.hpp"
 
 #define GM_EXPAND_MSG               11
@@ -39,38 +40,41 @@
 #define DF_HARD                     33
 #define DF_CUSTOM                   34
 
-
+struct                      coordinate_3D;
+struct                      coordinate_2D;
 class                       gmMsg;
 class                       cell;
 
-typedef     gmMsg*          GM_MSG;
+typedef     gmMsg* GM_MSG;
 typedef     int             MSG_CODE;
 typedef     int             GAME_MSG;
+typedef     coordinate_2D   XY;
+
 
 enum                        state;
 
 //TYPES                                                 //FUNCTIONS
 bool                                                    CheckMsg(GM_MSG message);
-int                                                     GameProc(GM_MSG message, std::map<std::pair<int, int>, cell>& cells);
+int                                                     GameProc(GM_MSG message, std::map<XY, cell>& cells);
 std::vector<std::string>                                ReadLineAndGetVector(std::string target);
 void                                                    perfect_print(std::string target_str, int time = 20, char end_s = '\n', rang::bg bg = rang::bg::reset, rang::fg fg = rang::fg::reset);
 bool                                                    CheckMsg(GM_MSG message);
-void                                                    sendMessage(GM_MSG message,GAME_MSG gm);
+void                                                    sendMessage(GM_MSG message, GAME_MSG gm);
 void                                                    sendCodeMessage(GM_MSG message, MSG_CODE tmc);
 void                                                    sendErrorMessage(GM_MSG message, MSG_CODE emc);
 GM_MSG                                                  newMSG();
-void                                                    deleteCell(std::map<std::pair<int, int>, cell*>& cells);
+void                                                    deleteCell(std::map<XY, cell*>& cells);
 void                                                    showError(GM_MSG message);
-void                                                    UpdateCells(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells, bool openAll);
+void                                                    UpdateCells(GM_MSG message, std::map<XY, cell*>& cells, bool openAll);
 
 
 //GLOBAL VARIABLES
-int                                                     width =             10;
-int                                                     height =            10;
-int                                                     difficulty =        DF_CUSTOM;
-int                                                     count_of_bombs =    10;
-bool                                                    bomb_Percent =      TRUE;
-GM_MSG                                                  msg =               nullptr;
+int                                                     width = 10;
+int                                                     height = 10;
+int                                                     difficulty = DF_CUSTOM;
+int                                                     count_of_bombs = 10;
+bool                                                    bomb_Percent = TRUE;
+GM_MSG                                                  msg = nullptr;
 std::chrono::time_point<std::chrono::steady_clock>      timer_start;
 std::chrono::time_point<std::chrono::steady_clock>      timer_end;
 std::chrono::time_point<std::chrono::steady_clock>      timer_now;
@@ -82,35 +86,35 @@ std::chrono::time_point<std::chrono::steady_clock>      timer_now;
 class gmMsg
 {
 public:
-    
+
     int             what();
     int             mesg;
     int             mc;
     int             error_code;
-    char*           ch_ex[8];
+    char* ch_ex[8];
     gmMsg(int A, int B);
 protected:
 };
 class cell
 {
 public:
-    
-    cell(GM_MSG message, int posx, int posy, std::map<std::pair<int, int>, cell *>* cells);
+
+    cell(GM_MSG message, int posx, int posy, std::map<XY, cell*>* cells);
     //~cell();
     //TYPES                                 //MEMBER FUNCTIONS
-    void                                    expand(std::map<std::pair<int, int>, cell*>* cells);
-    int                                     bomb_counter(std::map<std::pair<int, int>, cell*>* cells);
+    void                                    expand(std::map<XY, cell*>* cells);
+    int                                     bomb_counter(std::map<XY, cell*>* cells);
     int                                     get_bombs_();
-    void                                    opened(std::map<std::pair<int, int>, cell*>* cells, bool checkBomb);
+    void                                    opened(std::map<XY, cell*>* cells, bool checkBomb);
     bool                                    is_bomb();
     bool                                    fn_is_opened();
     bool                                    fn_is_flag();
     void                                    place_flag();
     void                                    set_bomb();
-    cell*                                   get_cell_ptr();
+    cell* get_cell_ptr();
     void                                    opened(bool checkBomb);
-    void                                    opened(std::map<std::pair<int, int>, cell*>* cells, int x, int y);
-    std::map<std::pair<int, int>, cell*>*   get_cells_ptr();
+    void                                    opened(std::map<XY, cell*>* cells, int x, int y);
+    std::map<XY, cell*>* get_cells_ptr();
     std::string states[4] = {
         "[ ]",
         "[*]",
@@ -131,14 +135,42 @@ public:
 protected:
     int                                     x_;
     int                                     y_;
-    std::map<std::pair<int, int>, cell *>*  cells_ =        nullptr;
-    GM_MSG                                  msg_ =          nullptr;
-    bool                                    bomb_ =         false;
-    bool                                    is_opened_ =    false;
-    bool                                    flag =          false;
-    int                                     bombs_ =        0;
+    std::map<XY, cell*>* cells_ = nullptr;
+    GM_MSG                                  msg_ = nullptr;
+    bool                                    bomb_ = false;
+    bool                                    is_opened_ = false;
+    bool                                    flag = false;
+    int                                     bombs_ = 0;
 };
-//ENUM
+//STRUCTURES
+struct coordinate_2D
+{
+    int x; // (2^10) 0 - 1023
+    int y; // (2^10) 0 - 1023 
+
+    bool operator<(const coordinate_2D& other) const {
+        if (x != other.x) return x < other.x;
+        return y < other.y;
+    }
+};
+struct short_coordinate_2D
+{
+    unsigned int x : 10; // (2^10) 0 - 1023
+    unsigned int y : 10; // (2^10) 0 - 1023 
+
+    bool operator<(const short_coordinate_2D& other) const {
+        if (x != other.x) return x < other.x;
+        return y < other.y;
+    }
+};
+struct coordinate_3D
+{
+    short int x : 10; // (2^10) 0 - 1023 
+    short int y : 10; // (2^10) 0 - 1023 
+    short int z : 10; // (2^10) 0 - 1023 
+};
+
+//ENUMS
 
 enum state
 {
@@ -148,7 +180,7 @@ enum state
     BOMB = 3
 };
 //FUNCTIONS
-void deleteCell(std::map<std::pair<int, int>, cell*>& cells)
+void deleteCell(std::map<XY, cell*>& cells)
 {
     for (int y = 1; y <= height; y++)
     {
@@ -170,7 +202,7 @@ cell* cell::get_cell_ptr()
 {
     return this;
 }
-std::map<std::pair<int, int>, cell*>* cell::get_cells_ptr()
+std::map<XY, cell*>* cell::get_cells_ptr()
 {
     return cells_;
 }
@@ -178,7 +210,7 @@ int cell::get_bombs_()
 {
     return bombs_;
 }
-void cell::opened(std::map<std::pair<int, int>, cell*>* cells, bool checkBomb = true)
+void cell::opened(std::map<XY, cell*>* cells, bool checkBomb = true)
 {
     if (!(is_opened_ == true))
     {
@@ -188,9 +220,9 @@ void cell::opened(std::map<std::pair<int, int>, cell*>* cells, bool checkBomb = 
             is_opened_ = false;
         }
         if (bomb_ && checkBomb)
-       
+
         {
-            
+
             sendMessage(msg_, GM_DEFEAT_MSG);
             return;
         }
@@ -205,7 +237,6 @@ void cell::opened(std::map<std::pair<int, int>, cell*>* cells, bool checkBomb = 
         return;
     }
 }
-
 void cell::opened(bool checkBomb = true)
 {
 
@@ -234,8 +265,7 @@ void cell::opened(bool checkBomb = true)
         return;
     }
 }
-
-void cell::opened(std::map<std::pair<int, int>, cell*>* cells, int x, int y)
+void cell::opened(std::map<XY, cell*>* cells, int x, int y)
 {
     if (!(cells->at({ x, y })->fn_is_opened() == true))
     {
@@ -256,7 +286,7 @@ void cell::opened(std::map<std::pair<int, int>, cell*>* cells, int x, int y)
     }
 
 }
-cell::cell(GM_MSG message, int posx, int posy, std::map<std::pair<int, int>, cell*>* cells)
+cell::cell(GM_MSG message, int posx, int posy, std::map<XY, cell*>* cells)
     : msg_(message), x_(posx), y_(posy), cells_(cells)
 {
     flag = false;
@@ -278,11 +308,11 @@ bool cell::fn_is_flag()
 {
     return flag;
 }
-int cell::bomb_counter(std::map<std::pair<int, int>, cell*>* cells)
+int cell::bomb_counter(std::map<XY, cell*>* cells)
 {
     bombs_ = 0;
-    std::vector<cell *> hj;
-    std::map<std::pair<int, int>, cell*>& cells_ptr = *cells_;
+    std::vector<cell*> hj;
+    std::map<XY, cell*>& cells_ptr = *cells_;
     /*
     - - -
     - * 0
@@ -396,11 +426,11 @@ int cell::bomb_counter(std::map<std::pair<int, int>, cell*>* cells)
     */
     else if (((x_ - 1) >= 1 && (x_ + 1) <= width) >= 1 && (y_ + 1) > height)
     {
-    hj.push_back(cells_ptr[{ (x_ - 1), (y_ - 1) }]);
-    hj.push_back(cells_ptr[{ x_, (y_ - 1) }]);
-    hj.push_back(cells_ptr[{ (x_ + 1), (y_ - 1) }]);
-    hj.push_back(cells_ptr[{ (x_ + 1), y_ }]);
-    hj.push_back(cells_ptr[{ (x_ - 1), y_ }]);
+        hj.push_back(cells_ptr[{ (x_ - 1), (y_ - 1) }]);
+        hj.push_back(cells_ptr[{ x_, (y_ - 1) }]);
+        hj.push_back(cells_ptr[{ (x_ + 1), (y_ - 1) }]);
+        hj.push_back(cells_ptr[{ (x_ + 1), y_ }]);
+        hj.push_back(cells_ptr[{ (x_ - 1), y_ }]);
     }
 
     for (const auto i : hj)
@@ -414,7 +444,7 @@ int cell::bomb_counter(std::map<std::pair<int, int>, cell*>* cells)
             bombs_++;
         }
     }
-    
+
     return bombs_;
 }
 bool cell::is_bomb()
@@ -425,14 +455,14 @@ void cell::set_bomb()
 {
     bomb_ = true;
 }
-void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
+void cell::expand(std::map<XY, cell*>* cells)
 {
-    std::map<std::pair<int, int>, cell*>& cells_ptr = *cells_;
+    std::map<XY, cell*>& cells_ptr = *cells_;
     if (cells == nullptr)
     {
         //return;
     }
-    
+
     /*
     - - -
     - * 0
@@ -440,10 +470,10 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     */
     if ((x_ - 1) < 1 && (y_ - 1) < 1)
     {
-        
+
         cells_ptr[{ (x_ + 1), y_ }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ + 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ + 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ + 1) }]->opened(&cells_ptr);
 
     }
     /*
@@ -465,7 +495,7 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     else if ((x_ + 1) > width && (y_ + 1) > height)
     {
         cells_ptr[{ (x_ - 1), (y_ - 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ - 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
     }
     /*
@@ -475,7 +505,7 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     */
     else if ((x_ + 1) > width && (y_ - 1) < 1)
     {
-        cells_ptr[{ x_      , (y_ + 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
     }
@@ -487,9 +517,9 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     */
     else if ((x_ - 1) < 1 && ((y_ - 1) >= 1 && (y_ + 1) <= height))
     {
-        
 
-        cells_ptr[{ x_      , (y_ - 1) }]->opened(&cells_ptr);
+
+        cells_ptr[{ x_, (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), y_ }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ + 1) }]->opened(&cells_ptr);
@@ -500,12 +530,12 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     0 * 0
     0 0 0
     */
-    else if (((x_ - 1) >= 1 && (x_ + 1) <= width) && (y_ - 1) < 1 )
+    else if (((x_ - 1) >= 1 && (x_ + 1) <= width) && (y_ - 1) < 1)
     {
 
         cells_ptr[{ (x_ + 1), y_ }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ + 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ + 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
 
@@ -519,26 +549,26 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     else if (((x_ - 1) >= 1 && (x_ + 1) <= width) && ((y_ - 1) >= 1 && (y_ + 1) <= height))
     {
         cells_ptr[{ (x_ - 1), (y_ - 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ - 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), y_ }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ + 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ + 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
-        
+
     }
-     /*
-    - - -
-    0 0 -
-    0 * -
-    0 0 -
-    */
+    /*
+   - - -
+   0 0 -
+   0 * -
+   0 0 -
+   */
     else if ((x_ + 1) > width && ((y_ - 1) >= 1 && (y_ + 1) <= height))
     {
         cells_ptr[{ (x_ - 1), (y_ - 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ - 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ + 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ - 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), (y_ + 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
     }
@@ -550,7 +580,7 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
     else if (((x_ - 1) >= 1 && (x_ + 1) <= width) >= 1 && (y_ + 1) > height)
     {
         cells_ptr[{ (x_ - 1), (y_ - 1) }]->opened(&cells_ptr);
-        cells_ptr[{ x_      , (y_ - 1) }]->opened(&cells_ptr);
+        cells_ptr[{ x_, (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), (y_ - 1) }]->opened(&cells_ptr);
         cells_ptr[{ (x_ + 1), y_ }]->opened(&cells_ptr);
         cells_ptr[{ (x_ - 1), y_ }]->opened(&cells_ptr);
@@ -558,7 +588,7 @@ void cell::expand(std::map<std::pair<int, int>, cell*>* cells)
 
 }
 
-void UpdateCells(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells, bool openAll = false)
+void UpdateCells(GM_MSG message, std::map<XY, cell*>& cells, bool openAll = false)
 {
     system("cls");
     std::cout << "  ";
@@ -632,7 +662,7 @@ void UpdateCells(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells, b
             std::cout << x;
         }
         std::cout << std::endl;
-        
+
         for (int y = 1; y <= height; y++)
         {
             std::cout.setf(std::cout.left);
@@ -696,7 +726,7 @@ void UpdateCells(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells, b
     timer_now = std::chrono::steady_clock::now();
     std::cout << "---|   INFO   |--------------------------" << std::endl;
     std::cout << std::endl;
-    std::cout << rang::fg::yellow << "Timer: " << rang::fg::reset << (timer_now - timer_start) / 1s << " seconds" <<  std::endl;
+    std::cout << rang::fg::yellow << "Timer: " << rang::fg::reset << (timer_now - timer_start) / 1s << " seconds" << std::endl;
     std::cout << rang::fg::yellow << "Flags: " << rang::fg::reset << *flags << std::endl;
     std::cout << std::endl;
     std::cout << "---|   COMMANDS   |--------------------------" << std::endl;
@@ -719,7 +749,7 @@ void showError(GM_MSG message)
     int err_cd = message->error_code;
     system("cls");
     std::cerr << "The programm has been crashed with error! CODE: " << err_cd << std::endl;
-    
+
     switch (err_cd)
     {
     case ERR_CODE_UNKNOWN:
@@ -734,7 +764,7 @@ void showError(GM_MSG message)
     case ERR_CODE_EXCEPTION:
         std::cerr << "\tException has called:" << std::endl;
         std::cerr << "\t\t|" << std::endl;
-        message->ch_ex[1] = (char *)"test (not error)";
+        message->ch_ex[1] = (char*)"test (not error)";
         for (int i = 0; !(message->ch_ex[i] == nullptr || sizeof(message->ch_ex[i]) < 1); i++)
         {
             try
@@ -793,7 +823,7 @@ std::vector<std::string> ReadLineAndGetVector(std::string target)
         }
     }
     if (!(line.empty()))
-    x.push_back(line);
+        x.push_back(line);
     return x;
 }
 void perfect_print(
@@ -830,8 +860,6 @@ void sendMessage(
 {
     message->mesg = gm;
 }
-//
-
 int H_rand()
 {
     std::random_device                                      rd;
@@ -839,7 +867,6 @@ int H_rand()
     std::uniform_int_distribution<>  height_dist(1, height);
     return height_dist(gen);
 }
-
 int W_rand()
 {
     std::random_device                                      rd;
@@ -847,11 +874,10 @@ int W_rand()
     std::uniform_int_distribution<>  width_dist(1, width);
     return width_dist(gen);
 }
-
-int GameProc(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells)
+int GameProc(GM_MSG message, std::map<XY, cell*>& cells)
 {
     std::vector<std::string> f;
-    std::map<std::pair<int, int>, cell*>* cells_ptr = &cells;
+    std::map<XY, cell*>* cells_ptr = &cells;
     //std::uniform_int_distribution<>                         width_dist(1, *(&width));
     //std::uniform_int_distribution<>                         height_dist(1, *(&height));
 
@@ -860,15 +886,16 @@ int GameProc(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells)
     case GM_DELETE_MSG:
         if (!CheckMsg(message))
         {
-            return NULL;
+            //return NULL;
         }
-        if (&cells != nullptr)
+        if (&cells == nullptr)
         {
             sendErrorMessage(message, ERR_CODE_PTRNULL);
             sendCodeMessage(message, MSG_FAILED);
+            return NULL;
         }
         deleteCell(cells);
-        
+
         break;
     case GM_STARTED_MSG:
         //cells_ptr = new std::map<std::pair<int, int>, cell*>;
@@ -911,7 +938,7 @@ int GameProc(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells)
             for (int x = 1; x <= width; x++)
             {
                 cells[{ x, y }] = new cell(message, x, y, &cells);
-                
+
             }
         }
 
@@ -1051,23 +1078,23 @@ int GameProc(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells)
         catch (const std::exception& ex)
         {
             sendErrorMessage(message, ERR_CODE_EXCEPTION);
-            message->ch_ex[0] = (char*) ex.what();
+            message->ch_ex[0] = (char*)ex.what();
             sendCodeMessage(message, MSG_FAILED);
             return MSG_FAILED;
         }
         sendMessage(message, GM_UPDATE_MSG);
         return MSG_GOOD;
     case GM_UPDATE_MSG:
-        
+
         UpdateCells(message, cells);
-        
-        
+
+
         return MSG_GOOD;
     case GM_INMENU_MSG:
         system("cls");
         char fbuffer[124];
         perfect_print("-----------------------MENU-----------------------", 5);
-        perfect_print("HELP", 5, ' ', rang::bg::blue); perfect_print("(write \"help\")", 5, ' ');perfect_print("\tSTART\t", 5, ' ', rang::bg::green);perfect_print("CHANGE DIFFICULTY", 5, '\n', rang::bg::gray, rang::fg::red);
+        perfect_print("HELP", 5, ' ', rang::bg::blue); perfect_print("(write \"help\")", 5, ' '); perfect_print("\tSTART\t", 5, ' ', rang::bg::green); perfect_print("CHANGE DIFFICULTY", 5, '\n', rang::bg::gray, rang::fg::red);
         perfect_print(">>>", 5, ' ');
         std::cin.getline(fbuffer, sizeof(fbuffer));
         f = ReadLineAndGetVector(fbuffer);
@@ -1203,8 +1230,10 @@ int GameProc(GM_MSG message, std::map<std::pair<int, int>, cell *>& cells)
 //
 int main(int argc, char* argv[])
 {
+
     msg = newMSG();
-    std::map<std::pair<int, int>, cell*>* x = new std::map<std::pair<int, int>, cell*>;
+    std::map<XY, cell*>* x = new std::map<XY, cell*>;
+
     sendMessage(msg, GM_INMENU_MSG);
     while (CheckMsg(msg))
     {

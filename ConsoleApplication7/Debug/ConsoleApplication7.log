@@ -1,4 +1,0 @@
-﻿  ConsoleApplication7.cpp
-C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\ConsoleApplication7.cpp(151,16): error C2660: cell::expand: функция не принимает 0 аргументов
-C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\ConsoleApplication7.cpp(93,13): message : см. объявление "cell::expand"
-C:\Users\Lev\source\repos\ConsoleApplication7\ConsoleApplication7\ConsoleApplication7.cpp(303,22): warning C4129: I: неизвестная escape-последовательность
