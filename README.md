@@ -29,7 +29,7 @@ Commands:
 
 NOTE 20/12/26:
 I recommend to use beta version 1.0.1.
-It has some fixes with controlling 
+It has some bug fixes with controlling 
 memory in game.
 
 [RU]
