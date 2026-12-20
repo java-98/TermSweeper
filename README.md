@@ -27,6 +27,11 @@ Commands:
 - `flag [x] [y]` - set/remove flag
 - `stop` - stop game
 
+NOTE 20/12/26:
+I recommend to use beta version 1.0.1.
+It has some fixes with controlling 
+memory in game.
+
 [RU]
 -
 
